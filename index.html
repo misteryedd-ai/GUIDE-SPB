@@ -1,0 +1,1914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guide SPB — UFR des Sciences Pharmaceutiques et Biologiques (UFHB Abidjan)</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-soft: #f3fbf7;
+      --bg-tint: #e4f5ec;
+      --green-dark: #094d30;
+      --green-main: #0f764b;
+      --green-light: #199b63;
+      --green-pale: #d3efe0;
+      --text-main: #0f241b;
+      --text-muted: #466356;
+      --border-soft: #c7e6d5;
+      --shadow-card: 0 8px 24px rgba(9, 77, 48, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .public-banner {
+      background: var(--green-dark);
+      color: #ffffff;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .public-banner .badge-open {
+      background: var(--green-light);
+      color: #ffffff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, var(--bg-soft) 100%);
+      border-bottom: 2px solid var(--border-soft);
+      padding: 20px 24px;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .pharmacy-cross {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--green-main);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(15, 118, 75, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      border: 1.5px solid var(--green-main);
+      background: #ffffff;
+      color: var(--green-main);
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+      border-color: var(--green-dark);
+    }
+
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+    }
+
+    .crumb-link {
+      color: var(--green-main);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      background: none;
+      border: none;
+      font-size: inherit;
+    }
+
+    .crumb-link:hover {
+      text-decoration: underline;
+      color: var(--green-dark);
+    }
+
+    .crumb-current {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .crumb-sep {
+      color: var(--text-muted);
+    }
+
+    .profile-card {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+
+    .profile-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .profile-header h2 {
+      font-size: 1.12rem;
+      color: var(--green-dark);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+      outline: none;
+      border-color: var(--green-main);
+    }
+
+    .profile-status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--green-dark);
+      font-weight: 600;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-heading h1,
+    .section-heading h2 {
+      font-size: 1.45rem;
+      color: var(--green-dark);
+      font-weight: 800;
+    }
+
+    .section-heading p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-main);
+      box-shadow: 0 12px 28px rgba(15, 118, 75, 0.14);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .pill {
+      background: var(--bg-tint);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-top: 6px;
+    }
+
+    .card-meta {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card-cta {
+      color: var(--green-main);
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 10px;
+      border-top: 1px solid var(--bg-tint);
+    }
+
+    .semester-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+      border-color: var(--green-main);
+    }
+
+    .semester-block {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .semester-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--green-pale);
+    }
+
+    .semester-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .semester-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    .stat-chip {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .ue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .hours-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .hour-tag {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--green-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .subject-banner {
+      background: linear-gradient(135deg, var(--bg-soft) 0%, #ffffff 100%);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+
+    .subject-banner h1 {
+      font-size: 1.55rem;
+      color: var(--green-dark);
+      margin-top: 6px;
+    }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid var(--border-soft);
+      padding-bottom: 12px;
+      margin-bottom: 22px;
+    }
+
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--green-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--green-main);
+      color: #ffffff;
+      border-color: var(--green-main);
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel h3 {
+      color: var(--green-dark);
+      font-size: 1.2rem;
+      margin-bottom: 12px;
+    }
+
+    .panel h4 {
+      color: var(--green-main);
+      font-size: 1.02rem;
+      margin-top: 16px;
+      margin-bottom: 6px;
+    }
+
+    .panel ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .panel li {
+      margin-bottom: 6px;
+    }
+
+    .pdf-frame-box {
+      border: 2px dashed var(--green-main);
+      background: var(--bg-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-top: 14px;
+    }
+
+    .pdf-preview-sheet {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      margin-top: 14px;
+      min-height: 220px;
+    }
+
+    .note-box {
+      background: var(--bg-soft);
+      border-left: 4px solid var(--green-main);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+
+    .history-item {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: var(--bg-soft);
+      border-top: 2px solid var(--border-soft);
+      padding: 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      .public-banner, .header-actions, .breadcrumb, .profile-card, .tabs-bar, .no-print, footer {
+        display: none !important;
+      }
+      .panel {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="public-banner">
+    <div>
+      <span class="badge-open">ACCÈS LIBRE &amp; OUVERT À TOUS</span>
+      <span>Plateforme pédagogique des étudiants en pharmacie — UFR des Sciences Pharmaceutiques et Biologiques (UFHB Abidjan)</span>
+    </div>
+    <div id="bannerDateInfo"></div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand-block" onclick="goHome()">
+        <div class="pharmacy-cross" aria-hidden="true">+</div>
+        <div>
+          <div class="brand-title">Guide SPB</div>
+          <div class="brand-subtitle">UFR Sciences Pharmaceutiques et Biologiques · Université Félix Houphouët-Boigny</div>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button class="btn" onclick="goHome()">Accueil (L1 – D1)</button>
+        <button class="btn btn-primary" onclick="copyShareLink()">Copier le lien</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav class="breadcrumb" id="breadcrumb" aria-label="Fil d'Ariane"></nav>
+
+    <section class="profile-card no-print" id="profileSection">
+      <div class="profile-header">
+        <h2>Profil étudiant (facultatif — accès libre à tous les niveaux)</h2>
+        <button class="btn" style="padding: 6px 12px; font-size: 0.82rem;" onclick="clearProfile()">Réinitialiser</button>
+      </div>
+      <div class="profile-grid">
+        <div class="field-group">
+          <label for="stuName">Nom et prénom</label>
+          <input id="stuName" type="text" placeholder="Ex. Koné Aya" oninput="saveProfile()" />
+        </div>
+        <div class="field-group">
+          <label for="stuLevel">Niveau</label>
+          <select id="stuLevel" onchange="onProfileLevelChange()">
+            <option value="">— Choisir un niveau —</option>
+            <option value="L1">Licence 1</option>
+            <option value="L2">Licence 2</option>
+            <option value="L3">Licence 3</option>
+            <option value="M1">Master 1</option>
+            <option value="M2">Master 2</option>
+            <option value="D1">Doctorat 1</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="stuClass">Classe / Groupe</label>
+          <input id="stuClass" type="text" placeholder="Ex. Promotion L2 — Groupe A" oninput="saveProfile()" />
+        </div>
+        <div class="field-group">
+          <label for="stuPhone">Numéro de téléphone</label>
+          <input id="stuPhone" type="tel" placeholder="Ex. +225 07 00 00 00 00" oninput="saveProfile()" />
+        </div>
+      </div>
+      <div class="profile-status" id="profileStatus"></div>
+    </section>
+
+    <div id="appContent"></div>
+  </main>
+
+  <footer>
+    <strong>Guide SPB</strong> · UFR des Sciences Pharmaceutiques et Biologiques (UFHB Abidjan) · Maquette officielle L1 à D1 (S1 à S12) · Accès libre et gratuit.
+  </footer>
+
+  <script>
+    const MAQUETTE = [
+      {
+        id: "L1",
+        label: "Licence 1",
+        semesters: [
+          {
+            label: "Semestre 1 (S1)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Physicochimie et Mathématiques appliquées",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Physique appliquée", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Mathématiques appliquées", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Chimie appliquée", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Matières premières minérales et de synthèse",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Chimie organique descriptive", cm: 20, td: 10, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Chimie minérale", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Structure de la matière", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Connaissance du vivant",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Biologie cellulaire-Embryologie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Biologie générale", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Instrumentation", cm: 5, td: 0, tp: 10, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Culture pharmaceutique",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Excipients et Formes galéniques", cm: 30, td: 10, tp: 0, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Histoire de la pharmacie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Législation", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Biologie et Physiologie",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Biologie et physiologie végétales", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Biologie et physiologie animales", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Biochimie structurale-Génétique",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Biochimie structurale", cm: 20, td: 0, tp: 5, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Génétique", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Techniques d'apprentissage",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Recherche documentaire", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Méthodologie de travail de l'étudiant", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 2 (S2)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Matières premières d'origine animale et végétale",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Botanique", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Cryptogamie", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Zoologie", cm: 15, td: 5, tp: 10, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Mécanismes physiologiques",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Physiologie des grandes fonctions", cm: 20, td: 10, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Anatomie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Secourisme", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Technologies informatiques",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Outil Informatique", cm: 0, td: 0, tp: 15, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Intelligence artificielle", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Notions de base en Communication",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Techniques de communication", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Anglais", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Ethique et Civisme",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Ethique", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Civisme", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Cycle logistique du médicament",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Système logistique", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Politique pharmaceutique", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Initiation à la gestion de stock", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Stage grossiste",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage grossiste", cm: 0, td: 0, tp: 50, he: 50, tpe: 100, ctt: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "L2",
+        label: "Licence 2",
+        semesters: [
+          {
+            label: "Semestre 3 (S3)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Méthodes chimiques et physiques",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Techniques volumétriques et fonctionnelles", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Chimie physique", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Chimie organique médicinale", cm: 15, td: 0, tp: 15, he: 30, tpe: 20, ctt: 50 }
+                ]
+              },
+              {
+                title: "Ingénierie Pharmaceutique",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Biophysique", cm: 20, td: 0, tp: 15, he: 35, tpe: 40, ctt: 75 },
+                  { title: "Opérations pharmaceutiques", cm: 25, td: 0, tp: 15, he: 40, tpe: 35, ctt: 75 }
+                ]
+              },
+              {
+                title: "Fonctionnement des systèmes tissulaires",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Régulations hormonales et métabolismes tissulaires", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Physiologie des grandes fonctions", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Biochimie métabolique", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Relations interpersonnelles",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Notions de base en Entrepreneuriat", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Self Leadership", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Langues",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Anglais", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Langues locales", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Français",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Techniques d'expression française", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Techniques de rédaction", cm: 5, td: 10, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Sport & Activités socio-culturelles (Musique, Art plastique)",
+                category: "UE optionnelles",
+                ecs: [
+                  { title: "Sport", cm: 0, td: 0, tp: 25, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Musique", cm: 0, td: 0, tp: 0, he: 0, tpe: 0, ctt: 0 },
+                  { title: "Art plastique", cm: 0, td: 0, tp: 0, he: 0, tpe: 0, ctt: 0 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 4 (S4)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Effets biologiques des médicaments",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Pharmacologie générale et moléculaire", cm: 25, td: 10, tp: 15, he: 50, tpe: 50, ctt: 100 },
+                  { title: "Toxicologie générale", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Effets biologiques des drogues d'origine naturelle",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Drogues végétales", cm: 25, td: 10, tp: 15, he: 50, tpe: 50, ctt: 100 },
+                  { title: "Drogues minérales", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Drogues animales", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Concept de santé publique",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Notions de base Santé publique", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Politique nationale de santé", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Préparation au stage officinal",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Initiation à la dispensation", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Communication professionnelle", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Informatique d'officine",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Initiation aux logiciels de gestion d'officine", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Initiation aux outils de bureautique", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Stage Officine",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage officine", cm: 0, td: 0, tp: 50, he: 50, tpe: 100, ctt: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "L3",
+        label: "Licence 3",
+        semesters: [
+          {
+            label: "Semestre 5 (S5)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Méthodes chimiques et moléculaires d'analyse",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Techniques séparatives et spectrales", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Techniques de biologie moléculaire", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Techniques de biologie cellulaire", cm: 15, td: 0, tp: 20, he: 35, tpe: 15, ctt: 50 }
+                ]
+              },
+              {
+                title: "Hématologie et Immunologie générales",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Hématologie générale", cm: 20, td: 5, tp: 15, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Immunologie générale", cm: 20, td: 5, tp: 15, he: 40, tpe: 35, ctt: 75 }
+                ]
+              },
+              {
+                title: "Microbiologie générale et Entomologie",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Bactériologie-Virologie générale", cm: 20, td: 5, tp: 15, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Parasitologie-Mycologie générale", cm: 15, td: 0, tp: 15, he: 30, tpe: 20, ctt: 50 },
+                  { title: "Entomologie médicale", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Pathologie médicale",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Pathologies médicales humaines", cm: 30, td: 10, tp: 0, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Pathologies en médecine vétérinaires", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Soins Infirmiers", cm: 0, td: 15, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Analyse des eaux et des aliments",
+                category: "UE fondamentales",
+                ecs: [
+                  { title: "Hydrologie", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Bromatologie", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Anglais",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Anglais bibliographique", cm: 10, td: 15, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 6 (S6)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Antibiotiques et Antiviraux",
+                category: "UE Spécialités",
+                ecs: [
+                  { title: "Affections bactériennes et virales", cm: 25, td: 5, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Antiparasitaires et Antifongiques",
+                category: "UE Spécialités",
+                ecs: [
+                  { title: "Affections parasitaires et mycosiques", cm: 25, td: 5, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Anti-inflammatoires, Analgésiques et Antipyrétiques",
+                category: "UE Spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Santé communautaire",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Paquet minimum d'activités", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Hygiène", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Services à la communauté et interdisciplinarité", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Développement pharmaceutique",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Entrepreunariat pharmaceutique", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Développement et Production", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Stage de Santé Communautaire",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage santé communautaire", cm: 0, td: 0, tp: 50, he: 50, tpe: 100, ctt: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "M1",
+        label: "Master 1",
+        semesters: [
+          {
+            label: "Semestre 7 (S7)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Médicaments des affections métaboliques",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 25, td: 5, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 20, td: 0, tp: 5, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Médicaments du système immunitaire",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Maladies du système immunitaire", cm: 25, td: 0, tp: 10, he: 35, tpe: 40, ctt: 75 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 10, td: 0, tp: 5, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Médicaments des systèmes digestif & respiratoire",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 25, td: 0, tp: 10, he: 35, tpe: 40, ctt: 75 }
+                ]
+              },
+              {
+                title: "Pharmacie vétérinaire",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Pharmacotechnie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Réglémentation", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Droit et Déontologie",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Droit pharmaceutique", cm: 20, td: 10, tp: 0, he: 30, tpe: 20, ctt: 50 },
+                  { title: "Déontologie pharmaceutique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Image professionnelle", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Comptabilité et Gestion",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Comptabilité", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Gestion", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Management",
+                category: "UE cultures générales",
+                ecs: [
+                  { title: "Management de la qualité", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Anglais", cm: 0, td: 15, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Management d'entreprises", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 8 (S8)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Médicaments des maladies hématologiques",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Maladies hématologiques", cm: 25, td: 5, tp: 10, he: 40, tpe: 35, ctt: 75 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Anticancéreux et Hormonothérapie",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 25, td: 15, tp: 0, he: 40, tpe: 35, ctt: 75 }
+                ]
+              },
+              {
+                title: "Médicaments du SNC",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 25, td: 15, tp: 0, he: 40, tpe: 35, ctt: 75 }
+                ]
+              },
+              {
+                title: "Médicaments du SCV",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Physiopathologie et Biologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Pharmacochimie et Pharmacotechnie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmacologie et Pharmacothérapie", cm: 25, td: 15, tp: 0, he: 40, tpe: 35, ctt: 75 }
+                ]
+              },
+              {
+                title: "Stage laboratoire biologie médicale",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage laboratoire biologie médicale", cm: 0, td: 0, tp: 50, he: 50, tpe: 100, ctt: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "M2",
+        label: "Master 2",
+        semesters: [
+          {
+            label: "Semestre 9 (S9)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Parapharmacie",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Dermopharmacie et Cosmétologie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Dispositifs médicaux", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Soins pharmaceutiques",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Pharmacie clinique", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Optimimisation thérapeutique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Intoxications et Vigilance sanitaire",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Gestion des Intoxications", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Vigilance sanitaire", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Santé Publique Pharamceutique",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Education pour la santé", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Pharmaco économie", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Bonnes pratiques analytiques et de fabrication",
+                category: "UE Méthodologiques",
+                ecs: [
+                  { title: "Bonnes pratiques de fabrication", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Bonnes pratiques de laboratoire physico-chimique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Expertise analytique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Bonnes pratiques hospitalières",
+                category: "UE Méthodologiques",
+                ecs: [
+                  { title: "Bonnes pratiques de laboratoires", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Bonnes pratiques de pharmacies hospitalières", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Bonnes pratiques de distribution",
+                category: "UE Méthodologiques",
+                ecs: [
+                  { title: "Bonnes pratiques de fabrication", cm: 15, td: 10, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Bonnes pratiques de laboratoire physico-chimique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Expertise analytique", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Méthodologie de la recherche",
+                category: "UE Méthodologiques",
+                ecs: [
+                  { title: "Epidémiologie", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Biostatistique", cm: 0, td: 15, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Essais cliniques", cm: 10, td: 5, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 10 (S10)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Soutien et environnement de stages cliniques",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Commentaires d'ordonnances", cm: 0, td: 0, tp: 25, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Interprètation de bilan biologique", cm: 0, td: 0, tp: 50, he: 50, tpe: 50, ctt: 100 }
+                ]
+              },
+              {
+                title: "Nutrithérapie et Phytothérapie",
+                category: "UE spécialités",
+                ecs: [
+                  { title: "Nutrition et diététique", cm: 15, td: 10, tp: 25, he: 25, tpe: 50, ctt: 2 },
+                  { title: "Phytothérapie", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Nutrithérapie (compléments alimentaires)", cm: 15, td: 0, tp: 10, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Stage Pharamcie clinique",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage Pharamcie clinique", cm: 0, td: 0, tp: 100, he: 100, tpe: 200, ctt: 300 }
+                ]
+              },
+              {
+                title: "Stage optionel",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage optionel", cm: 0, td: 0, tp: 50, he: 50, tpe: 100, ctt: 150 }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "D1",
+        label: "Doctorat 1",
+        semesters: [
+          {
+            label: "Semestre 11 (S11)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Méthodologie de la recherche",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Rédaction et présentation de protocole de thèse", cm: 0, td: 50, tp: 0, he: 50, tpe: 50, ctt: 100 },
+                  { title: "Communication écrite", cm: 0, td: 15, tp: 0, he: 15, tpe: 10, ctt: 25 },
+                  { title: "Communication orale", cm: 0, td: 15, tp: 0, he: 15, tpe: 10, ctt: 25 }
+                ]
+              },
+              {
+                title: "Déontologie- ethique et civisme",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Déontologie", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Ethique", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 },
+                  { title: "Civisme", cm: 5, td: 20, tp: 0, he: 25, tpe: 25, ctt: 50 }
+                ]
+              },
+              {
+                title: "Stage Professionnalisant / résidanat",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage Professionnalisant / résidanat", cm: 0, td: 0, tp: 300, he: 300, tpe: 150, ctt: 450 }
+                ]
+              }
+            ]
+          },
+          {
+            label: "Semestre 12 (S12)",
+            totals: { cect: 30 },
+            ues: [
+              {
+                title: "Stage Professionnalisant / résidanat",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Stage Professionnalisant / résidanat", cm: 0, td: 0, tp: 150, he: 150, tpe: 150, ctt: 300 }
+                ]
+              },
+              {
+                title: "Soutenance de thèse",
+                category: "UE méthodologiques",
+                ecs: [
+                  { title: "Soutenance de thèse", cm: 0, td: 0, tp: 200, he: 200, tpe: 250, ctt: 450 }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const BIOCHIMIE_COURS_DETAIL = {
+      pdfTitle: "Métabolisme énergétique — Voies centrales, chaîne respiratoire et phosphorylation oxydative",
+      pdfSub: "Support de cours de Biochimie métabolique · Licence 2 — Semestre 3 · UFR SPB (UFHB Abidjan)",
+      chapters: [
+        "1. Principes généraux du métabolisme énergétique (catabolisme, anabolisme, ATP, coenzymes)",
+        "2. Glycolyse cytosolique et destinées du pyruvate (anaérobiose / aérobiose)",
+        "3. Cycle de l'acide citrique (cycle de Krebs) dans la matrice mitochondriale",
+        "4. Chaîne respiratoire mitochondriale et phosphorylation oxydative"
+      ],
+      summary: [
+        {
+          heading: "Vue d'ensemble du métabolisme énergétique",
+          points: [
+            "Le catabolisme dégrade les substrats énergétiques (glucides, lipides, acides aminés) et produit de l'ATP ainsi que des coenzymes réduites (NADH, H⁺ et FADH₂).",
+            "L'anabolisme mobilise l'énergie (ATP, GTP) et le pouvoir réducteur (NADPH, H⁺) pour la biosynthèse des constituants cellulaires."
+          ]
+        },
+        {
+          heading: "Glycolyse et devenir du pyruvate",
+          points: [
+            "Voie cytosolique transformant le glucose (6 carbones) en deux molécules de pyruvate (3 carbones) avec un gain net de 2 ATP et 2 NADH, H⁺.",
+            "En condition anaérobie, le pyruvate est réduit en lactate afin de régénérer le NAD⁺ indispensable au maintien de la glycolyse.",
+            "En condition aérobie, le pyruvate est transporté dans la mitochondrie et converti en acétyl-CoA."
+          ]
+        },
+        {
+          heading: "Cycle de Krebs et phosphorylation oxydative",
+          points: [
+            "Le cycle de Krebs oxyde le groupement acétyle en 2 CO₂ par tour et génère 1 GTP (équivalent ATP), 3 NADH, H⁺ et 1 FADH₂.",
+            "La chaîne respiratoire mitochondriale transfère les électrons jusqu'à l'oxygène (formation d'H₂O) et couple le gradient de protons à la synthèse d'ATP par l'ATP synthase."
+          ]
+        }
+      ],
+      exercises: [
+        "Exercice 1 : Expliquez pourquoi la réduction du pyruvate en lactate est indispensable dans une cellule musculaire sollicitée intensément lorsque l'apport en O₂ est limitant.",
+        "Exercice 2 : Établissez le bilan en ATP/GTP, NADH, H⁺ et FADH₂ issu de l'oxydation complète d'une molécule de glucose en présence de dioxygène.",
+        "Exercice 3 : Identifiez le rôle régulateur de l'ATP et de l'AMP sur la phosphofructokinase-1 (PFK-1) au cours de la glycolyse.",
+        "Exercice 4 : Précisez la localisation cellulaire exacte de la glycolyse, du cycle de Krebs et de la chaîne respiratoire."
+      ],
+      corrections: [
+        "Corrigé 1 : Quand l'oxygène devient limitant, la réoxydation du NADH, H⁺ par la chaîne respiratoire ralentit. La lactate déshydrogénase réduit le pyruvate en lactate tout en régénérant le NAD⁺ nécessaire à l'étape du glycéraldéhyde-3-phosphate déshydrogénase, permettant ainsi de conserver la production d'ATP glycolytique.",
+        "Corrigé 2 : Pour 1 glucose oxydé : glycolyse cytosolique (2 ATP nets + 2 NADH, H⁺) ; formation de 2 acétyl-CoA (2 NADH, H⁺ + 2 CO₂) ; cycle de Krebs sur 2 tours (2 GTP/ATP + 6 NADH, H⁺ + 2 FADH₂ + 4 CO₂). Les coenzymes réduites alimentent ensuite la chaîne respiratoire et la phosphorylation oxydative.",
+        "Corrigé 3 : L'ATP (indice d'abondance énergétique) inhibe allostériquement la PFK-1, tandis que l'AMP (indice de déficit énergétique) la stimule pour accélérer la glycolyse.",
+        "Corrigé 4 : Glycolyse = cytosol ; Cycle de Krebs = matrice mitochondriale ; Chaîne respiratoire = membrane mitochondriale interne."
+      ],
+      history: [
+        "Séance 01 — Introduction au métabolisme énergétique et bioénergétique cellulaire (Cours magistral & TD)",
+        "Séance 02 — Glycolyse, régulation enzymatique et destinées du pyruvate (Cours magistral & TD)",
+        "Séance 03 — Cycle de Krebs, chaîne respiratoire et phosphorylation oxydative (Cours magistral & TD)"
+      ]
+    };
+
+    let state = {
+      view: "home",
+      levelId: null,
+      semesterFilter: "ALL",
+      ueIndex: null,
+      subjectIndex: null,
+      activeTab: "pdf",
+      customPdfUrl: ""
+    };
+
+    function init() {
+      const now = new Date();
+      document.getElementById("bannerDateInfo").textContent =
+        "Année académique en cours · " + now.toLocaleDateString("fr-FR", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      loadProfile();
+      render();
+    }
+
+    function loadProfile() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("guide_spb_profile") || "{}");
+        if (saved.name) document.getElementById("stuName").value = saved.name;
+        if (saved.level) document.getElementById("stuLevel").value = saved.level;
+        if (saved.stuClass) document.getElementById("stuClass").value = saved.stuClass;
+        if (saved.phone) document.getElementById("stuPhone").value = saved.phone;
+        updateProfileStatus();
+      } catch (e) {}
+    }
+
+    function saveProfile() {
+      const profile = {
+        name: document.getElementById("stuName").value.trim(),
+        level: document.getElementById("stuLevel").value,
+        stuClass: document.getElementById("stuClass").value.trim(),
+        phone: document.getElementById("stuPhone").value.trim()
+      };
+      try {
+        localStorage.setItem("guide_spb_profile", JSON.stringify(profile));
+      } catch (e) {}
+      updateProfileStatus();
+    }
+
+    function onProfileLevelChange() {
+      saveProfile();
+      const lvl = document.getElementById("stuLevel").value;
+      if (lvl) {
+        openLevel(lvl);
+      }
+    }
+
+    function clearProfile() {
+      document.getElementById("stuName").value = "";
+      document.getElementById("stuLevel").value = "";
+      document.getElementById("stuClass").value = "";
+      document.getElementById("stuPhone").value = "";
+      try {
+        localStorage.removeItem("guide_spb_profile");
+      } catch (e) {}
+      updateProfileStatus();
+    }
+
+    function updateProfileStatus() {
+      const name = document.getElementById("stuName").value.trim();
+      const lvl = document.getElementById("stuLevel").value;
+      const cls = document.getElementById("stuClass").value.trim();
+      const phone = document.getElementById("stuPhone").value.trim();
+      const statusEl = document.getElementById("profileStatus");
+
+      const lvlObj = MAQUETTE.find(l => l.id === lvl);
+      const parts = [];
+      if (name) parts.push("Étudiant(e) : " + name);
+      if (lvlObj) parts.push("Niveau : " + lvlObj.label);
+      if (cls) parts.push("Classe : " + cls);
+      if (phone) parts.push("Téléphone : " + phone);
+
+      statusEl.textContent = parts.length
+        ? "Profil enregistré : " + parts.join(" · ")
+        : "Aucun profil renseigné — cliquez directement sur le niveau de votre choix ci-dessous.";
+    }
+
+    function goHome() {
+      state.view = "home";
+      state.levelId = null;
+      state.ueIndex = null;
+      state.subjectIndex = null;
+      state.semesterFilter = "ALL";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLevel(levelId) {
+      state.view = "level";
+      state.levelId = levelId;
+      state.ueIndex = null;
+      state.subjectIndex = null;
+      state.semesterFilter = "ALL";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openUE(levelId, ueIndex) {
+      state.view = "ue";
+      state.levelId = levelId;
+      state.ueIndex = ueIndex;
+      state.subjectIndex = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openSubject(levelId, ueIndex, subjectIndex) {
+      state.view = "subject";
+      state.levelId = levelId;
+      state.ueIndex = ueIndex;
+      state.subjectIndex = subjectIndex;
+      state.activeTab = "pdf";
+      state.customPdfUrl = "";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setTab(tabName) {
+      state.activeTab = tabName;
+      render();
+    }
+
+    function setSemesterFilter(filterVal) {
+      state.semesterFilter = filterVal;
+      render();
+    }
+
+    function getLevelObj() {
+      return MAQUETTE.find(l => l.id === state.levelId) || null;
+    }
+
+    function getLevelUEList(lvlObj) {
+      const list = [];
+      lvlObj.semesters.forEach((sem, sIdx) => {
+        sem.ues.forEach((ue, uIdxInSem) => {
+          list.push({
+            flatIndex: list.length,
+            semIndex: sIdx,
+            semLabel: sem.label,
+            ueIndexInSem: uIdxInSem,
+            ...ue
+          });
+        });
+      });
+      return list;
+    }
+
+    function renderBreadcrumb() {
+      const bc = document.getElementById("breadcrumb");
+      const crumbs = [
+        `<button class="crumb-link" onclick="goHome()">Accueil</button>`
+      ];
+
+      const lvl = getLevelObj();
+      if (lvl) {
+        if (state.view === "level") {
+          crumbs.push(`<span class="crumb-sep">›</span><span class="crumb-current">${escapeHtml(lvl.label)}</span>`);
+        } else {
+          crumbs.push(`<span class="crumb-sep">›</span><button class="crumb-link" onclick="openLevel('${lvl.id}')">${escapeHtml(lvl.label)}</button>`);
+        }
+      }
+
+      if (lvl && state.ueIndex !== null) {
+        const allUEs = getLevelUEList(lvl);
+        const ue = allUEs[state.ueIndex];
+        if (ue) {
+          if (state.view === "ue") {
+            crumbs.push(`<span class="crumb-sep">›</span><span class="crumb-current">${escapeHtml(ue.title)}</span>`);
+          } else {
+            crumbs.push(`<span class="crumb-sep">›</span><button class="crumb-link" onclick="openUE('${lvl.id}', ${ue.flatIndex})">${escapeHtml(ue.title)}</button>`);
+          }
+        }
+      }
+
+      if (lvl && state.ueIndex !== null && state.subjectIndex !== null) {
+        const allUEs = getLevelUEList(lvl);
+        const ue = allUEs[state.ueIndex];
+        const subj = ue && ue.ecs[state.subjectIndex];
+        if (subj) {
+          crumbs.push(`<span class="crumb-sep">›</span><span class="crumb-current">${escapeHtml(subj.title)}</span>`);
+        }
+      }
+
+      bc.innerHTML = crumbs.join("");
+    }
+
+    function render() {
+      renderBreadcrumb();
+      const container = document.getElementById("appContent");
+
+      if (state.view === "home") {
+        container.innerHTML = renderHomeView();
+      } else if (state.view === "level") {
+        container.innerHTML = renderLevelView();
+      } else if (state.view === "ue") {
+        container.innerHTML = renderUEView();
+      } else if (state.view === "subject") {
+        container.innerHTML = renderSubjectView();
+      }
+    }
+
+    function renderHomeView() {
+      const cards = MAQUETTE.map(lvl => {
+        const semNames = lvl.semesters.map(s => s.label).join(" & ");
+        const ueCount = lvl.semesters.reduce((acc, s) => acc + s.ues.length, 0);
+        const ecCount = lvl.semesters.reduce((acc, s) => acc + s.ues.reduce((a, u) => a + u.ecs.length, 0), 0);
+        return `
+          <div class="card" onclick="openLevel('${lvl.id}')">
+            <div>
+              <div class="card-top">
+                <span class="pill">${escapeHtml(semNames)}</span>
+                <span class="pill">${ueCount} UE</span>
+              </div>
+              <div class="card-title">${escapeHtml(lvl.label)}</div>
+              <div class="card-meta">${ecCount} matières (ECUE) réparties par semestre</div>
+            </div>
+            <div class="card-cta">
+              <span>Voir les UE par semestre</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="section-heading">
+          <div>
+            <h1>Niveaux d'études — UFR Sciences Pharmaceutiques et Biologiques</h1>
+            <p>Sélectionnez votre niveau de la Licence 1 au Doctorat 1 pour consulter les UE classées par semestre.</p>
+          </div>
+        </div>
+        <div class="levels-grid">${cards}</div>
+      `;
+    }
+
+    function renderLevelView() {
+      const lvl = getLevelObj();
+      if (!lvl) return "";
+      const allUEs = getLevelUEList(lvl);
+
+      const filterButtons = `
+        <div class="semester-filter-bar">
+          <button class="filter-btn ${state.semesterFilter === "ALL" ? "active" : ""}" onclick="setSemesterFilter('ALL')">Tous les semestres</button>
+          ${lvl.semesters.map((s, idx) => `
+            <button class="filter-btn ${state.semesterFilter === String(idx) ? "active" : ""}" onclick="setSemesterFilter('${idx}')">${escapeHtml(s.label)}</button>
+          `).join("")}
+        </div>
+      `;
+
+      const semBlocks = lvl.semesters
+        .map((sem, sIdx) => {
+          if (state.semesterFilter !== "ALL" && state.semesterFilter !== String(sIdx)) {
+            return "";
+          }
+          const ecTotal = sem.ues.reduce((acc, u) => acc + u.ecs.length, 0);
+          const ueCards = sem.ues.map((ue, uIdxInSem) => {
+            const flatEntry = allUEs.find(item => item.semIndex === sIdx && item.ueIndexInSem === uIdxInSem);
+            const flatIdx = flatEntry ? flatEntry.flatIndex : 0;
+            return `
+              <div class="card" onclick="openUE('${lvl.id}', ${flatIdx})">
+                <div>
+                  <div class="card-top">
+                    <span class="pill">${escapeHtml(ue.category)}</span>
+                    <span class="pill">${ue.ecs.length} matière${ue.ecs.length > 1 ? "s" : ""}</span>
+                  </div>
+                  <div class="card-title">${escapeHtml(ue.title)}</div>
+                </div>
+                <div class="card-cta">
+                  <span>Afficher les matières (ECUE)</span>
+                  <span>→</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <section class="semester-block">
+              <div class="semester-header">
+                <div class="semester-title">${escapeHtml(sem.label)}</div>
+                <div class="semester-stats">
+                  <span class="stat-chip">${sem.ues.length} UE</span>
+                  <span class="stat-chip">${ecTotal} matières</span>
+                  <span class="stat-chip">${sem.totals.cect} CECT</span>
+                </div>
+              </div>
+              <div class="ue-grid">${ueCards}</div>
+            </section>
+          `;
+        }).join("");
+
+      return `
+        <div class="section-heading">
+          <div>
+            <h1>${escapeHtml(lvl.label)} — Unités d'Enseignement par semestre</h1>
+            <p>Cliquez sur une UE pour découvrir toutes les matières qui la composent.</p>
+          </div>
+        </div>
+        ${filterButtons}
+        ${semBlocks}
+      `;
+    }
+
+    function renderUEView() {
+      const lvl = getLevelObj();
+      if (!lvl || state.ueIndex === null) return "";
+      const allUEs = getLevelUEList(lvl);
+      const ue = allUEs[state.ueIndex];
+      if (!ue) return "";
+
+      const ecCards = ue.ecs.map((ec, idx) => `
+        <div class="card" onclick="openSubject('${lvl.id}', ${ue.flatIndex}, ${idx})">
+          <div>
+            <div class="card-top">
+              <span class="pill">${escapeHtml(ue.semLabel)}</span>
+              <span class="pill">Matière ${idx + 1}</span>
+            </div>
+            <div class="card-title">${escapeHtml(ec.title)}</div>
+            <div class="hours-row">
+              <span class="hour-tag">CM : ${ec.cm} h</span>
+              <span class="hour-tag">TD : ${ec.td} h</span>
+              <span class="hour-tag">TP : ${ec.tp} h</span>
+              <span class="hour-tag">TPE : ${ec.tpe} h</span>
+            </div>
+          </div>
+          <div class="card-cta">
+            <span>Ouvrir le cours, résumé, exercices &amp; corrigé</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join("");
+
+      return `
+        <div class="section-heading">
+          <div>
+            <span class="pill">${escapeHtml(lvl.label)} · ${escapeHtml(ue.semLabel)} · ${escapeHtml(ue.category)}</span>
+            <h1 style="margin-top:8px;">${escapeHtml(ue.title)}</h1>
+            <p>${ue.ecs.length} matière${ue.ecs.length > 1 ? "s" : ""} dans cette Unité d'Enseignement. Sélectionnez une matière pour accéder aux 5 onglets.</p>
+          </div>
+        </div>
+        <div class="levels-grid">${ecCards}</div>
+      `;
+    }
+
+    function renderSubjectView() {
+      const lvl = getLevelObj();
+      if (!lvl || state.ueIndex === null || state.subjectIndex === null) return "";
+      const allUEs = getLevelUEList(lvl);
+      const ue = allUEs[state.ueIndex];
+      const subj = ue && ue.ecs[state.subjectIndex];
+      if (!ue || !subj) return "";
+
+      const isBioch = subj.title.toLowerCase().includes("biochimie métabolique");
+
+      const tabs = [
+        { id: "pdf", label: "1. Cours en PDF affichable" },
+        { id: "summary", label: "2. Résumé du cours" },
+        { id: "exercises", label: "3. Exercices" },
+        { id: "correction", label: "4. Corrigé des exercices" },
+        { id: "history", label: "5. Historique des cours" }
+      ];
+
+      const tabsHtml = `
+        <div class="tabs-bar">
+          ${tabs.map(t => `
+            <button class="tab-btn ${state.activeTab === t.id ? "active" : ""}" onclick="setTab('${t.id}')">
+              ${t.label}
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      let panelHtml = "";
+
+      if (state.activeTab === "pdf") {
+        const pdfTitle = isBioch ? BIOCHIMIE_COURS_DETAIL.pdfTitle : ("Support de cours — " + subj.title);
+        const pdfSub = isBioch ? BIOCHIMIE_COURS_DETAIL.pdfSub : (lvl.label + " · " + ue.semLabel + " · " + ue.title);
+        const chaptersList = isBioch
+          ? BIOCHIMIE_COURS_DETAIL.chapters.map(c => `<li>${escapeHtml(c)}</li>`).join("")
+          : `
+            <li>Chapitre 1 — Fondamentaux et objectifs de la matière (${escapeHtml(subj.title)})</li>
+            <li>Chapitre 2 — Concepts clés, méthodes et applications pharmaceutiques</li>
+            <li>Chapitre 3 — Études dirigées et synthèse du semestre</li>
+          `;
+
+        const embedViewer = state.customPdfUrl
+          ? `<iframe src="${escapeAttr(state.customPdfUrl)}" style="width:100%; height:460px; border:1px solid var(--border-soft); border-radius:8px; margin-top:14px;" title="Aperçu PDF"></iframe>`
+          : `
+            <div class="pdf-preview-sheet">
+              <div class="pill">APERÇU DU DOCUMENT PDF</div>
+              <h4 style="margin-top:10px; color:var(--green-dark); font-size:1.15rem;">${escapeHtml(pdfTitle)}</h4>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:12px;">${escapeHtml(pdfSub)}</p>
+              <p><strong>Plan du document :</strong></p>
+              <ul>${chaptersList}</ul>
+              <div class="note-box">
+                Astuce : vous pouvez charger un fichier PDF local via le champ ci-dessus pour l'afficher directement dans cet espace, ou cliquer sur <strong>« Imprimer / Enregistrer en PDF »</strong> pour exporter la fiche.
+              </div>
+            </div>
+          `;
+
+        panelHtml = `
+          <div class="panel">
+            <h3>Cours en PDF affichable — ${escapeHtml(subj.title)}</h3>
+            <p>Visualisez le support de cours directement dans la page ou ouvrez/imprimez la version PDF.</p>
+            <div class="pdf-frame-box no-print">
+              <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;">
+                <div style="flex:1; min-width:240px;">
+                  <label for="pdfFileInput" style="display:block; font-size:0.85rem; font-weight:700; color:var(--green-dark); margin-bottom:4px;">
+                    Afficher un fichier PDF depuis votre appareil :
+                  </label>
+                  <input id="pdfFileInput" type="file" accept="application/pdf" onchange="handleLocalPdf(event)" />
+                </div>
+                <button class="btn btn-primary" onclick="window.print()">Imprimer / Enregistrer en PDF</button>
+              </div>
+            </div>
+            ${embedViewer}
+          </div>
+        `;
+      } else if (state.activeTab === "summary") {
+        if (isBioch) {
+          const blocks = BIOCHIMIE_COURS_DETAIL.summary.map(sec => `
+            <h4>${escapeHtml(sec.heading)}</h4>
+            <ul>${sec.points.map(pt => `<li>${escapeHtml(pt)}</li>`).join("")}</ul>
+          `).join("");
+          panelHtml = `
+            <div class="panel">
+              <h3>Résumé du cours — ${escapeHtml(subj.title)}</h3>
+              <p>Synthèse structurée des notions essentielles de la matière pour réviser rapidement.</p>
+              ${blocks}
+            </div>
+          `;
+        } else {
+          panelHtml = `
+            <div class="panel">
+              <h3>Résumé du cours — ${escapeHtml(subj.title)}</h3>
+              <div class="note-box">
+                <strong>Unité d'Enseignement :</strong> ${escapeHtml(ue.title)} (${escapeHtml(ue.semLabel)})<br/>
+                <strong>Volumes horaires :</strong> ${subj.cm} h CM · ${subj.td} h TD · ${subj.tp} h TP · ${subj.tpe} h TPE
+              </div>
+              <p>Cette fiche résume les axes principaux de la matière <strong>${escapeHtml(subj.title)}</strong> au sein du cursus de <strong>${escapeHtml(lvl.label)}</strong> à l'UFR SPB (UFHB Abidjan) :</p>
+              <ul>
+                <li><strong>Objectifs généraux :</strong> maîtriser les bases théoriques et pratiques indispensables à la formation pharmaceutique.</li>
+                <li><strong>Points d'attention pour l'évaluation :</strong> revoir les définitions fondamentales, les mécanismes clés et les applications en travaux dirigés.</li>
+                <li><strong>Travail personnel (TPE) :</strong> approfondir les notions à l'aide du support PDF et des séries d'exercices associées.</li>
+              </ul>
+            </div>
+          `;
+        }
+      } else if (state.activeTab === "exercises") {
+        const exList = isBioch
+          ? BIOCHIMIE_COURS_DETAIL.exercises
+          : [
+              `Exercice 1 (${escapeHtml(subj.title)}) : Définissez les concepts clés abordés lors des séances de cours magistral et précisez leur intérêt en sciences pharmaceutiques.`,
+              `Exercice 2 (${escapeHtml(subj.title)}) : Résolvez le cas d'application issu des travaux dirigés (${subj.td} h de TD prévues dans la maquette).`,
+              `Exercice 3 (${escapeHtml(subj.title)}) : Comparez les différentes notions étudiées et justifiez votre démarche.`
+            ];
+        panelHtml = `
+          <div class="panel">
+            <h3>Exercices — ${escapeHtml(subj.title)}</h3>
+            <p>Traitez ces exercices avant de consulter l'onglet <strong>Corrigé des exercices</strong>.</p>
+            <ul>${exList.map(ex => `<li>${escapeHtml(ex)}</li>`).join("")}</ul>
+          </div>
+        `;
+      } else if (state.activeTab === "correction") {
+        const corrList = isBioch
+          ? BIOCHIMIE_COURS_DETAIL.corrections
+          : [
+              `Corrigé de l'exercice 1 : Reprenez la définition exacte vue en cours en veillant à utiliser le vocabulaire scientifique rigoureux de la discipline.`,
+              `Corrigé de l'exercice 2 : Décomposez la résolution étape par étape en vérifiant les unités, les conditions expérimentales ou les critères d'application.`,
+              `Corrigé de l'exercice 3 : Mettez en évidence les points communs et les différences déterminantes pour l'examen.`
+            ];
+        panelHtml = `
+          <div class="panel">
+            <h3>Corrigé des exercices — ${escapeHtml(subj.title)}</h3>
+            <p>Éléments de correction détaillés pour vérifier votre compréhension et préparer vos épreuves.</p>
+            <ul>${corrList.map(c => `<li>${escapeHtml(c)}</li>`).join("")}</ul>
+          </div>
+        `;
+      } else if (state.activeTab === "history") {
+        const histList = isBioch
+          ? BIOCHIMIE_COURS_DETAIL.history
+          : [
+              `Séance 01 — Prise de contact, cadrage du programme et bases de ${escapeHtml(subj.title)}`,
+              `Séance 02 — Approfondissement théorique et études de cas (${subj.cm} h CM / ${subj.td} h TD)`,
+              `Séance 03 — Séance de synthèse, révisions et préparation aux évaluations`
+            ];
+        panelHtml = `
+          <div class="panel">
+            <h3>Historique des cours — ${escapeHtml(subj.title)}</h3>
+            <p>Chronologie des séances et progressions pédagogiques enregistrées pour cette matière.</p>
+            <div style="margin-top:12px;">
+              ${histList.map(h => `<div class="history-item">${escapeHtml(h)}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="subject-banner">
+          <span class="pill">${escapeHtml(lvl.label)} · ${escapeHtml(ue.semLabel)} · ${escapeHtml(ue.title)}</span>
+          <h1>${escapeHtml(subj.title)}</h1>
+          <div class="hours-row">
+            <span class="hour-tag">CM : ${subj.cm} h</span>
+            <span class="hour-tag">TD : ${subj.td} h</span>
+            <span class="hour-tag">TP : ${subj.tp} h</span>
+            <span class="hour-tag">HE : ${subj.he} h</span>
+            <span class="hour-tag">TPE : ${subj.tpe} h</span>
+            <span class="hour-tag">Volume total : ${subj.ctt} h</span>
+          </div>
+        </div>
+        ${tabsHtml}
+        ${panelHtml}
+      `;
+    }
+
+    function handleLocalPdf(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (state.customPdfUrl && state.customPdfUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(state.customPdfUrl);
+      }
+      state.customPdfUrl = URL.createObjectURL(file);
+      render();
+    }
+
+    function copyShareLink() {
+      const url = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => {
+          alert("Lien de la page copié : " + url);
+        }).catch(() => {
+          prompt("Copiez le lien ci-dessous :", url);
+        });
+      } else {
+        prompt("Copiez le lien ci-dessous :", url);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
